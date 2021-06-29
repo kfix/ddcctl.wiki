@@ -9,8 +9,10 @@ This will create an agent which will sync the brightness once per minute.
  
 You can create & configure your own plist using following script:
 ```
-/usr/local/bin/ddcctl -d 1 -b $(ioreg -c AppleBacklightDisplay \
-| grep \"brightness\" \
-| sed -nE 's/.*"brightness"={"min"=([[:digit:]]+),"max"=([[:digit:]]+),"value"=([[:digit:]]+)}.*/scale=10; \3\/\2*100/p' \
-| bc)
+/usr/local/bin/ddcctl -d 1 -b $(\
+  ioreg -c AppleBacklightDisplay \
+    | grep \"brightness\" \
+    | sed -nE 's/.*"brightness"={"min"=([[:digit:]]+),"max"=([[:digit:]]+),"value"=([[:digit:]]+)}.*/scale=10; \3\/\2*100/p' \
+    | bc\
+)
 ```
